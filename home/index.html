@@ -1,57 +1,19 @@
 <!doctype html>
-<html lang="zh-Hans">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="MatheHex 的个人主页。从这里打开注意力训练、慢慢弹钢琴和泡泡账本。">
-<meta name="theme-color" content="#f6f4eb">
-<title>MatheHex · 个人主页</title>
-<style>
-:root{color-scheme:light;--paper:#f6f4eb;--ink:#172823;--muted:#4a5a52;--line:#aeb9aa}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
-.wrap{width:min(64rem,calc(100% - 2.5rem));margin:auto}
-header,footer{display:flex;align-items:center;min-height:4.5rem}header{justify-content:space-between;border-bottom:1px solid var(--line)}
-header a{font-size:.875rem;text-underline-offset:.25em}a{color:inherit}
-.brand{font-weight:800;letter-spacing:-.045em}
-.hero{padding:clamp(3rem,8vw,6rem) 0 clamp(2rem,5vw,3.7rem)}
-.kicker,.idx{font:700 .75rem/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-h1{font-size:clamp(3rem,11vw,7.5rem);line-height:.98;letter-spacing:-.088em;margin:.12em 0 .16em}
-.hero p{margin:0;font-size:clamp(1rem,2.5vw,1.2rem);color:var(--muted)}
-.grid{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--line);border-radius:1rem;overflow:hidden;background:#fbfaf5;min-width:0}
-a:focus-visible{outline:3px solid #285943;outline-offset:4px}
-.art{height:clamp(8rem,20vw,13.5rem);overflow:hidden;background:#cce5ca;color:#24563f}
-.piano .art{background:#efcfba;color:#734932}
-.art svg{display:block;width:100%;height:100%}
-.copy{padding:clamp(1.05rem,3vw,1.75rem);display:flex;flex-direction:column;align-items:flex-start;flex:1}
-h2{font-size:clamp(1.5rem,4vw,2.15rem);line-height:1.2;margin:.36em 0 .26em}
-.copy p{margin:0 0 1rem;color:var(--muted)}
-.go{font-weight:750;text-decoration:underline;text-underline-offset:.28em;margin-top:auto}
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;margin-top:clamp(2.5rem,6vw,5rem)}
-@media(max-width:41rem){.grid{grid-template-columns:1fr}.wrap{width:calc(100% - 2rem)}}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.card{transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-4px);border-color:var(--ink)}}
-.ledger .art{background:#dcebe1;color:#2c6452}
-</style>
-<body>
-<div class="wrap">
-<header><span class="brand">MatheHex</span><a href="https://github.com/MatheHex">GitHub <span aria-hidden="true">↗</span></a></header>
-<main>
-<div class="hero"><div class="kicker">个人主页 / Projects</div><h1>MatheHex</h1><p>我的网页作品：注意力训练、钢琴练习和泡泡账本。</p></div>
-<section class="grid" aria-label="我的网页作品">
-<a class="card" href="https://mathehex.github.io/manmantan/focus/">
-<div class="art" aria-hidden="true"><svg viewBox="0 0 500 220" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor"><path opacity=".22" d="M0 55h500M0 110h500M0 165h500M100 0v220M175 0v220M250 0v220M325 0v220M400 0v220"/><circle cx="250" cy="110" r="77" opacity=".42"/><circle cx="250" cy="110" r="50"/><circle cx="250" cy="110" r="16" fill="currentColor"/><circle cx="175" cy="55" r="7" fill="currentColor"/><circle cx="325" cy="165" r="7" fill="currentColor"/><circle cx="100" cy="165" r="4"/><circle cx="400" cy="55" r="4"/><path d="M250 19v26m0 130v26M152 110h27m142 0h27"/></svg></div>
-<div class="copy"><span class="idx">01 / Focus</span><h2>注意力训练</h2><p>舒尔特方格、黑点和形状旋转。可以自定难度，也可以随表现调整。</p><span class="go">开始训练 <span aria-hidden="true">↗</span></span></div>
-</a>
-<a class="card piano" href="https://mathehex.github.io/manmantan/">
-<div class="art" aria-hidden="true"><svg viewBox="0 0 500 220" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor"><path opacity=".34" d="M0 44h500M0 65h500M0 86h500M0 107h500M0 128h500"/><g fill="currentColor"><ellipse cx="176" cy="107" rx="12" ry="8" transform="rotate(-18 176 107)"/><ellipse cx="255" cy="86" rx="12" ry="8" transform="rotate(-18 255 86)"/><ellipse cx="334" cy="65" rx="12" ry="8" transform="rotate(-18 334 65)"/><path stroke-width="2" d="M187 105V57m79 27V36m79 27V15"/></g><g opacity=".83"><rect x="85" y="153" width="330" height="59" rx="3"/><path d="M118 153v59m33-59v59m33-59v59m33-59v59m33-59v59m33-59v59m33-59v59m33-59v59m33-59v59"/><path stroke-width="12" d="M118 153v33m33-33v33m66-33v33m33-33v33m33-33v33m66-33v33m33-33v33"/></g></svg></div>
-<div class="copy"><span class="idx">02 / Piano</span><h2>慢慢弹钢琴</h2><p>从曲谱库选一首想练的歌，跟着滚动曲谱，按自己的速度弹。</p><span class="go">打开钢琴 <span aria-hidden="true">↗</span></span></div>
-</a>
-<a class="card ledger" href="../ledger/">
-<div class="art" aria-hidden="true"><svg viewBox="0 0 500 220" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor"><circle cx="174" cy="83" r="39"/><circle cx="269" cy="58" r="24"/><circle cx="328" cy="109" r="31"/><path opacity=".45" d="M174 126v23m154-4v10m-61-67v59"/><rect x="109" y="158" width="84" height="36" rx="6"/><rect x="208" y="158" width="84" height="36" rx="6"/><rect x="307" y="158" width="84" height="36" rx="6"/></svg></div>
-<div class="copy"><span class="idx">03 / Ledger · Demo</span><h2>泡泡账本</h2><p>把一笔笔虚构支出拖进分类箱，体验泡泡式账本。</p><span class="go">试玩账本 <span aria-hidden="true">↗</span></span></div>
-</a>
-</section>
-</main>
-<footer>MatheHex · 网页作品</footer>
-</div>
-</body>
-</html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="MatheHex 编辑部：注意力训练、慢慢弹钢琴与泡泡账本试玩。"><meta name="theme-color" content="#fcf3de"><title>MatheHex · 编辑部</title><style>.editor{background:#fcf3de;color:#29241a;padding:clamp(1rem,4cqw,3rem);font-family:Georgia,"Songti SC",STSong,serif}.ed-top{display:flex;justify-content:space-between;border-top:4px solid;border-bottom:1px solid;padding:.65rem 0}.ed-hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:1.5rem;border-bottom:3px double;padding:.65rem 0 1rem}.ed-hero h1{font-size:clamp(3.25rem,13cqw,10.4rem);letter-spacing:-.095em;line-height:.83;margin:.18em 0 .09em}.ed-hero p{max-width:22ch;margin:0;font-size:1rem}.ed-below{display:grid;grid-template-columns:2fr 1fr;gap:1.45rem;padding-top:1.3rem}.ed-cover{min-height:11.5rem;background:#b93624;color:#fff4d9;display:grid;grid-template-columns:1fr 1.25fr;align-items:center}.ed-cover .lead{padding:1rem 0 1rem 1.2rem}.ed-cover h2,.ed-side h2,.ed-ledger h2{font-size:clamp(1.65rem,4cqw,3rem);line-height:1.1;margin:.5rem 0}.ed-cover p,.ed-side p{margin-bottom:.85rem}.ed-art{height:100%;min-height:10rem}.ed-side{border-left:1px solid;padding-left:1.4rem}.ed-side .keys{height:3rem;margin:.7rem 0 1rem}.ed-footer{margin-top:1.3rem;border-top:1px solid;padding:.65rem 0 0;font-size:.875rem}.ed-upcoming{margin-top:1.4rem;border-top:3px double;padding-top:.8rem}.ed-upcoming h2{margin:0 0 .65rem;font-size:1.25rem}.ed-briefs{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1.4rem}.ed-brief{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:.2rem .45rem;border-top:1px solid #8b765e;padding:.65rem 0 .5rem}.ed-brief h3{margin:0;font-size:1.2rem;line-height:1.25}.ed-brief p{grid-column:1/-1;margin:0;color:#524433}.ed-stamp{display:inline-block;border:1px solid #8b765e;color:#51412e;font-size:.875rem;padding:0 .35rem;white-space:nowrap}@container(max-width:560px){.ed-briefs{grid-template-columns:1fr}}
+*{box-sizing:border-box}html{color-scheme:light;scroll-behavior:smooth}body{margin:0;background:#efe4cb;color:#29241a;font:16px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}a{color:inherit;text-underline-offset:.22em}a:focus-visible{outline:3px solid #147764;outline-offset:4px}p{margin-top:0}svg{display:block;width:100%;height:100%}.stage{max-width:1280px;margin:auto;container-type:inline-size}.micro{font-size:.875rem;font-weight:700;letter-spacing:.08em}.project{font-weight:750}.ed-top nav{display:flex;gap:1rem}.ed-ledger{border-top:1px solid #8b765e;margin-top:1.05rem;padding-top:.85rem}.ledger-art{height:3rem;margin:.6rem 0;color:#346553}.archive{margin-top:1.65rem;border-top:3px double;padding-top:.85rem}.archive-head{display:flex;justify-content:space-between;align-items:end;gap:.6rem}.archive-head h2{font-size:2rem;line-height:1.05;margin:.15rem 0}.archive-head>span,.archive-list li span{font-size:.88rem;color:#524433}.archive-nav{display:flex;gap:1rem;flex-wrap:wrap;margin:.7rem 0}.archive-list{display:grid;grid-template-columns:2fr 1fr;gap:1.45rem}.archive-list section{min-width:0;border-top:1px solid #8b765e;padding-top:.45rem;scroll-margin-top:1rem}.archive-list h3{margin:.3rem 0;font-size:1.15rem}.archive-list ul{padding:0;margin:0;list-style:none}.archive-list li{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap;padding:.45rem 0;border-bottom:1px solid #dac9ad}.archive-list li a{font-weight:700}.ed-footer a{float:right}.ed-hero h1{max-width:100%}.ed-cover .lead{min-width:0}.ed-art{min-width:0}
+@container(max-width:690px){.ed-hero{grid-template-columns:1fr;gap:.5rem}.ed-below,.archive-list{grid-template-columns:1fr;gap:1.15rem}.ed-side{border-left:0;border-top:1px solid;padding:1rem 0 0}.ed-cover{grid-template-columns:1fr .8fr}.ed-top{flex-wrap:wrap;gap:.4rem .8rem}.ed-cover .lead{padding-left:.8rem}.ed-hero h1{font-size:clamp(2.7rem,14cqw,5.3rem)}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style></head><body id="top"><div class="stage"><main class="editor" aria-label="MatheHex 编辑部"><header class="ed-top"><span class="micro">MATHEHEX / 网页作品</span><nav aria-label="网站导航"><a href="#projects">全部项目</a><a href="https://github.com/MatheHex">GitHub</a></nav></header>
+<div class="ed-hero"><h1>MatheHex</h1><p>这里收录我做的网页作品：练注意力、弹钢琴，也可以拖泡泡整理账本。</p></div>
+<div class="ed-below"><article class="ed-cover"><div class="lead"><span class="micro">主打项目</span><h2>注意力训练</h2><p>找数字、数黑点、转图形。</p><a class="project" href="../focus/">开始训练</a></div>
+<div class="ed-art" aria-hidden="true"><svg viewBox="0 0 220 160" fill="none" stroke="currentColor"><g transform="translate(115 80) rotate(-12)"><circle r="63"/><circle r="43"/><circle r="22"/><path d="M-76 0H76M0-73V73"/><g fill="currentColor"><circle r="8"/><circle cx="-43" r="5"/><circle cx="35" cy="-52" r="5"/><circle cx="28" cy="32" r="4"/></g></g></svg></div></article>
+<div class="ed-side"><article><span class="micro">音乐副刊</span><h2>慢慢弹钢琴</h2><div class="keys" aria-hidden="true"><svg viewBox="0 0 150 51" preserveAspectRatio="xMinYMid meet" fill="none" stroke="currentColor"><path d="M1 1H145V49H1ZM25 1v48M49 1v48m24-48v48m24-48v48m24-48v48"/><path stroke-width="8" d="M25 1v28M49 1v28m48-28v28m24-28v28"/></svg></div><p>选一首喜欢的曲子，按自己的速度练。</p><a class="project" href="../">打开曲谱</a></article>
+<article class="ed-ledger"><span class="micro">交互实验 / 虚构试玩</span><h2>泡泡账本</h2>
+<div class="ledger-art" aria-hidden="true"><svg viewBox="0 0 150 54" preserveAspectRatio="xMinYMid meet" fill="none" stroke="currentColor"><circle cx="23" cy="14" r="11"/><circle cx="63" cy="16" r="15"/><circle cx="103" cy="8" r="7"/><path d="M63 34v7m-4-4 4 4 4-4"/><rect x="5" y="44" width="32" height="9"/><rect x="47" y="44" width="32" height="9"/><rect x="89" y="44" width="32" height="9"/></svg></div>
+<p>把虚构支出拖进分类箱。无需登录，不连接银行。</p><a class="project" href="../ledger/">试玩账本</a></article></div></div>
+<section id="projects" class="archive" aria-labelledby="archive-title"><div class="archive-head"><div><span class="micro">PROJECT INDEX</span><h2 id="archive-title">全部项目</h2></div><span>三个可打开的作品</span></div>
+<nav class="archive-nav" aria-label="项目分类"><a href="#practice">练习工具</a><a href="#interactive">交互实验</a><a href="#ed-upcoming-title">下期预告</a></nav>
+<div class="archive-list"><section id="practice"><h3>练习工具</h3><ul><li><a href="../focus/">注意力训练</a><span>舒尔特方格、黑点和形状旋转</span></li><li><a href="../">慢慢弹钢琴</a><span>滚动曲谱与钢琴练习</span></li></ul></section>
+<section id="interactive"><h3>交互实验</h3><ul><li><a href="../ledger/">泡泡账本</a><span>虚构示例 · 拖拽分类</span></li></ul></section></div></section>
+<section class="ed-upcoming" aria-labelledby="ed-upcoming-title"><h2 id="ed-upcoming-title">下期预告</h2><div class="ed-briefs">
+<article class="ed-brief"><h3>山门</h3><span class="ed-stamp">暂未开放</span><p>游戏项目占位</p></article>
+<article class="ed-brief"><h3>MOBA 复刻游戏</h3><span class="ed-stamp">暂未开放</span><p>《潮痕战场》项目占位</p></article>
+</div></section><footer class="ed-footer">个人作品集 · MatheHex <a href="#top">回到顶部 ↑</a></footer></main></div></body></html>
