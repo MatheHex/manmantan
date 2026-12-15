@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf8f1">
+<meta name="description" content="沿折返时间线，体验中国、欧洲、印度、埃及、巴格达、明治日本、美国与苏联的历史故事和同期对照。">
+<title>文明长卷 · 世界历史地图与故事集</title><link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="collections.css">
+<link rel="stylesheet" href="periods.css"><link rel="stylesheet" href="events.css">
+<link rel="icon" href="mark.svg">
+
+</head>
+<body>
+<header>
+ <button class="brand" data-action="reset" aria-label="文明长卷，返回初始视图"><img src="mark.svg" alt=""><span>文明长卷</span></button>
+ <span class="brandDate">公元前 3000 年 — 2026 年</span>
+ <button id="chapterOpen">故事集</button><div id="searchbox">
+  <i data-i="search"></i><input id="query" autocomplete="off" type="text" aria-label="搜索事件、人物、年份" placeholder="搜索事件、人物、年份" aria-controls="results"><kbd>⌘ K</kbd>
+  <button id="clear" data-action="clear" aria-label="清空搜索" hidden><i data-i="x"></i></button>
+  <div id="results" hidden class="float"></div>
+ </div>
+ <div class="head-actions"><button id="archiveBtn" data-action="archive">档案</button>
+  <button data-action="search" class="mobileOnly iconbtn" aria-label="搜索"><i data-i="search"></i></button>
+  <button data-action="compare" class="primary"><i data-i="compare"></i>同期对照</button>
+  <button data-action="help" aria-label="使用指南" title="使用指南" class="iconbtn"><i data-i="help"></i></button>
+  <button data-action="full" aria-label="全屏" title="全屏" class="iconbtn" id="full"><i data-i="full"></i></button>
+ </div>
+</header>
+<main id="stage">
+ <div id="terrain" aria-hidden="true"></div>
+ <canvas id="map" tabindex="0" aria-label="世界总图。方向键移动，加减号缩放。选择时期色块或打开时期目录，按线索阅读详细时间线。"></canvas>
+ <div class="toolbar float" id="tools">
+  <div id="civs"></div><button id="regionMenu" data-action="regions">地区</button><span class="separator"></span><button data-action="filter" id="filter"><i data-i="filter"></i><span>筛选</span></button>
+  <div id="filters" class="float" hidden></div>
+ </div>
+ <div id="spanbar" class="float" hidden><button data-action="earlier" id="earlier" aria-label="上一段">‹</button><button data-action="range" id="spantext"></button><button data-action="later" id="later" aria-label="下一段">›</button><button data-action="reset" aria-label="退出区间"><i data-i="x"></i></button></div>
+ <div id="rangeLink" class="float" hidden></div>
+ <div id="compass" aria-hidden="true"></div>
+ <div id="tip" hidden></div>
+ <div id="toast" role="status" hidden></div>
+ <div id="return" hidden><button class="float" data-action="reset"><i data-i="fit"></i>返回全景</button></div>
+</main>
+<footer>
+ <div class="libraryBtns"><button id="catalog" aria-label="时期目录" data-action="editions"><i data-i="book"></i><span><span class="long">时期</span>目录</span><span id="counter">…</span><i data-i="up"></i></button>
+ <button id="threads" data-action="threads" aria-label="故事集"><i data-i="threads"></i><span><span class="long">历史</span>故事</span></button></div>
+ <div id="nav"><canvas id="ruler" aria-label="时间导航，拖动或点击跳转年份" role="slider" aria-valuemin="-3000" aria-valuemax="2026" tabindex="0"></canvas><output id="navtag" hidden></output></div>
+ <button id="interval" data-action="range" aria-label="同屏区间"><i data-i="interval"></i><span><span class="long">同屏</span>区间</span></button>
+ <div class="zoom">
+  <button aria-label="缩小" data-action="minus"><i data-i="minus"></i></button>
+  <button aria-label="恢复 100%" title="恢复 100%" id="percent" data-action="normal">100%</button>
+  <button aria-label="放大" data-action="plus"><i data-i="plus"></i></button>
+  <span class="separator"></span>
+  <button aria-label="返回全景" data-action="reset" title="返回全景"><i data-i="fit"></i></button>
+ </div>
+</footer>
+<div id="backdrop" hidden></div>
+<section id="panel" hidden tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="panelTitle"></section>
+<div id="ws" hidden>
+ <div class="wnav">
+  <button class="wbrand" data-do="world" aria-label="文明长卷，返回世界总图"><img src="mark.svg" width="36" height="36" alt="">文明长卷</button>
+  <div class="wseg"><button data-do="world">世界总图</button><button aria-current="page" data-do="reset">战国七雄</button></div>
+  <button class="editionChoose" data-do="periodList" hidden>换时期</button><button class="wbooks" data-do="shelf"><i data-icon="threads"></i>故事集</button><div class="wspace"></div>
+  <button class="wfind" data-do="find" aria-label="搜索本卷"><i data-icon="search"></i><span>搜索人物、事件或年份</span><kbd>/</kbd></button>
+  <button data-do="index" class="widx"><i data-icon="book"></i>目录</button>
+  <button data-do="help" class="whelp" aria-label="读图说明"><i data-icon="help"></i></button>
+ </div>
+ <div class="wbody">
+ <div class="wmap">
+  <div class="wbanner">
+   <div><h1>战国七雄<span class="wseal">东周</span></h1><div class="wmeta">公元前 475 — 前 221 年<span id="wstats"></span></div></div>
+  </div>
+  <div class="periodPlot">
+  <div id="wgraph">
+   <canvas tabindex="0" id="wt" aria-label="战国七国时间轴，左右方向键平移，加减键缩放。目录可浏览全部节点。"></canvas>
+   <nav id="wRanges" aria-label="时间线上的专题"></nav><div id="wlegend"></div><div id="whint" hidden></div>
+  </div>
+  </div>
+  <div class="wfoot">
+   <button data-do="reset" title="回到全段，解除固定" aria-label="回到全段"><i data-icon="fit"></i><span>全段</span></button>
+   <button id="wmodes" data-do="mode" hidden>节点等距</button>
+   <div id="wruler" role="slider" aria-label="拖动平移同屏区间" tabindex="0" aria-valuemin="-475" aria-valuemax="-221"><div id="wrail"></div><div id="wthumb"></div></div>
+   <button data-do="less" aria-label="缩小"><i data-icon="minus"></i></button><button id="wspan" data-do="span" aria-label="设置同屏年数">255 年</button><button data-do="more" aria-label="放大"><i data-icon="plus"></i></button>
+  </div>
+ </div>
+ <aside id="wread"><div id="wmini"></div><div id="warticle"></div><div id="wstep"></div></aside>
+ </div>
+ <div id="wshade" hidden></div><div id="wmodal" hidden role="dialog" aria-modal="true" aria-label="专题浏览"></div>
+ <div id="wtoast" hidden aria-live="polite"></div>
+</div>
+
+<dialog id="eventRoom" aria-labelledby="eventTitle">
+ <div class="evHeader">
+  <div class="evHeading"><div id="eventOrigin"></div><h2 id="eventTitle"></h2></div>
+  <button type="button" id="evReturn" autofocus><span></span><i data-i="x"></i></button>
+  <p id="evIntro"></p>
+ </div>
+ <div class="evContent">
+  <div class="evBoard">
+   <div class="evTimelines">
+    <div id="evKeys"></div>
+    <div id="evScroll" tabindex="0" aria-label="大事时间线，可拖动或双指缩放"><div id="evTracks"></div></div>
+   </div>
+   <div class="evToolbar">
+    <button data-ev="all" id="evAll">全部线索</button>
+    <span id="evMethod">按叙事顺序排列</span>
+    <button data-ev="out" aria-label="缩小大事时间线"><i data-i="minus"></i></button>
+    <button data-ev="fit" aria-label="恢复大事全景">全景</button>
+    <button data-ev="in" aria-label="放大大事时间线"><i data-i="plus"></i></button>
+   </div>
+  </div>
+  <div id="evArticle" aria-live="polite" tabindex="0"></div>
+  <div class="evFoot"><button data-ev="prev">上一节</button><span id="evCount"></span><button data-ev="next" class="primary">下一节</button></div>
+ </div>
+</dialog>
+<script src="data.js"></script>
+<script src="stories.js"></script>
+<script src="geometry.js"></script>
+<script src="graph.js"></script>
+<script src="sources.js"></script>
+<script src="collections.js"></script>
+<script src="era-data.js"></script>
+<script src="periods.js"></script>
+<script src="events.js"></script>
+<script src="branches.js"></script>
+<script src="arcs.js"></script>
+<script src="plates.js"></script>
+<script src="atlas.js"></script>
+<script src="event-reader.js"></script>
+<script src="chapter.js"></script>
+</body></html>

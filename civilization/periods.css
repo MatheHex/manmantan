@@ -1,0 +1,117 @@
+/* Chronological table of contents */
+#panel.eraIndex,#ws #wmodal:has(#otherPeriods){width:min(850px,94vw)}
+.eraBar,.eraTabs,.branchRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.eraBar{justify-content:space-between;margin:1px 0 15px}
+.eraBar input{width:min(360px,64%);border:1px solid var(--edge);background:#fbf9f2;border-radius:9px;font-size:16px;padding:10px 13px}
+.eraTabs{padding:3px 0 14px;gap:5px}
+.eraTabs button,.editionChoose{color:var(--accent);font-size:15px;height:36px;padding:0 13px}
+.eraTabs button[aria-pressed=true],.eraTabs button[aria-pressed=true]:hover{background:var(--accent);color:#fff}
+.eraGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.eraGrid .periodEntry{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;width:100%;height:auto;text-align:left;white-space:normal;align-items:center;align-content:start;padding:15px 12px 17px 18px;border-top:1px solid var(--edge);border-radius:0;line-height:1.45}
+.eraGrid .periodEntry[aria-current=true]{background:#edf2eb}
+.periodEntry:before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--accent-ink);left:2px;top:22px}
+.periodEntry strong{font:700 21px/1.45 var(--serif);color:#203f39;grid-row:2;grid-column:1/-1}
+.periodEntry span,.periodEntry em{color:#716657;font:14px var(--sans)}
+.periodEntry em{justify-self:end;font-size:13px}
+.periodEntry small{grid-column:1/-1;color:#5b665f;font:14px/1.6 var(--sans)}
+.erasLink{color:var(--accent);padding:9px 12px;background:#eef2eb;margin:0 0 15px;font-size:15px}
+.erasLink svg{width:19px;height:19px}
+.periodActions{flex-wrap:wrap}
+.periodActions button.primary{flex-basis:100%}
+#panel.compare .col .alink{width:auto;display:inline-flex;min-height:34px;padding:3px 7px;font-size:14px;border:0;background:#edf3eb;margin:2px 6px 8px 0;border-radius:6px}
+#panel.compare .col .compactLink{background:none;padding-left:0}
+#panel.compare .col h3{z-index:3}
+/* Individual period chapters */
+#ws[data-era=yes] .wnav{gap:12px}
+.editionChoose{padding:0 9px;color:#87492e;background:#f7eee4}
+.wbanner[data-ink=sprite]:after{content:"";position:absolute;inset:0 6% 0 auto;width:40%;background:url('landmarks.png') 100% 16%/200% auto no-repeat;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,transparent,#000 28%,#000 82%,transparent);pointer-events:none}
+.wbanner[data-ink=sprite][data-area="2"]:after{background-position:0 87%}
+.wbanner[data-ink=sprite][data-area="3"]:after{background-position:100% 89%}
+#ws[data-era=yes] .wbanner>div{z-index:1}
+#ws[data-era=yes] #warticle{padding-top:20px}
+#ws[data-era=yes] #wread .wintro{font-size:16px;line-height:1.7}
+#ws[data-era=yes] .wby{letter-spacing:.03em;font-size:14px}
+.branchRow{gap:6px;margin:14px 0 6px}
+.branchRow button{gap:6px;border:1px solid color-mix(in srgb,var(--tag),white 69%);color:var(--tag);background:color-mix(in srgb,var(--tag),white 95%);font:500 14px var(--sans);padding:7px 9px}
+.branchRow small{font-size:13px;opacity:.9}
+.branchRow button[aria-pressed=true]{background:var(--tag);color:white}
+.eraSequence{margin-top:10px}
+.eraSequence button{white-space:nowrap}
+#ws[data-era=yes] .wtag{line-height:1.8}
+#ws[data-era=yes] .wtag b{border-radius:4px}
+#ws[data-era=yes] .wtag+.wsmall{white-space:nowrap}
+#ws[data-era=yes] .wrow{gap:8px;overflow-wrap:anywhere}
+#ws[data-era=yes] #warticle .wrow small{max-width:30%}
+#ws[data-era=yes] #warticle .wrow span{max-width:26%}
+#ws[data-era=yes] #warticle .eraNote{margin-top:16px;font-size:14px;color:#6e6b60;line-height:1.7}
+.eraNote a{color:#245749;text-underline-offset:3px}
+@media(max-width:1140px){
+ #ws[data-era=yes] .wfind span,#ws[data-era=yes] .wfind kbd{display:none}
+ #ws[data-era=yes] .wfind{min-width:36px;padding:0 9px}
+}
+@media(max-width:820px){
+ #ws[data-era=yes] .wnav{gap:6px}
+ #ws[data-era=yes] .wbrand{font-size:0;gap:0}
+ .eraTabs button{flex:1;padding:0 8px}
+ #ws[data-era=yes] .wbooks i{display:none}
+ .eraGrid{gap:0 12px}
+ #ws[data-era=yes] #warticle{padding-top:12px}
+}
+@media(max-width:630px){
+ .eraGrid{grid-template-columns:1fr}
+ .eraTabs{display:grid;grid-template-columns:repeat(4,1fr)}
+ .eraTabs button{font-size:14px;padding:0 2px}
+ .periodEntry strong{font-size:19px}
+ #ws[data-era=yes] .wseg{margin:0;padding:0;border-left:none}
+ #ws[data-era=yes] .wbrand{display:none}
+ #ws[data-era=yes] .wnav{gap:5px;padding:0 8px}
+ .editionChoose{font-size:14px;padding:0 6px}
+ #ws[data-era=yes] .wfind{padding:0 3px}
+ #ws[data-era=yes] .wrow small{max-width:29%;font-size:13px}
+ #ws[data-era=yes] .wrow{font-size:15px}
+ .wbanner[data-ink=sprite]:after{right:0;width:43%}
+}
+@media(max-width:390px){
+ #ws[data-era=yes] .wnav{gap:2px;padding:0 4px}
+ #ws[data-era=yes] .widx{padding:0 4px}
+ #ws[data-era=yes] .whelp{width:26px}
+ #ws[data-era=yes] .wspace{flex:1;min-width:0}
+ #ws[data-era=yes] .wbanner{padding-left:12px}
+ #ws[data-era=yes][data-length=long] .wbanner h1{font-size:17px}
+ #ws[data-era=yes] .wmeta{font-size:13px}
+}
+@media(max-width:720px){#panel.compare .col .compactLink{display:none}}
+@media(max-height:480px){#ws[data-era=yes] #warticle .wsplit{flex-wrap:wrap}#ws[data-era=yes] #warticle .wintro{font-size:15px}}
+
+@media(max-width:820px) and (min-height:476px),(max-width:550px) and (max-height:475px){
+ #ws[data-era=yes] #wtoast{bottom:84px;padding:6px 10px}
+ #ws[data-era=yes] #wmini button:first-child{min-width:0}
+ #ws[data-era=yes] .branchRow button{min-height:36px}
+ #ws[data-era=yes] #warticle .wintro{font-size:15px;line-height:1.55}
+ #ws[data-era=yes] #warticle .eraSequence{margin:7px 0 9px;padding-bottom:6px}
+ #ws[data-era=yes] #warticle .branchRow{margin:10px 0 3px}
+}
+
+#ws[data-era=yes] .wtag{display:flex;align-items:center;flex-wrap:wrap;row-gap:4px}
+#ws[data-era=yes] .wtag span{max-width:100%;text-wrap:pretty}
+#ws[data-era=yes] .wtag b{white-space:nowrap}
+#ws[data-era=yes] .sevenLink{margin:4px 0}
+.eraSequence button[aria-haspopup=dialog]:before{background:var(--red);box-shadow:0 0 0 2px var(--bg),0 0 0 3px #ba735c,4px -3px 0 1px #c68872}
+
+/* Uncropped engravings in the outer page margin. */
+#ws[data-era=yes] .wbanner[data-ink=period]{
+ mix-blend-mode:multiply
+}
+#ws[data-era=yes] .wbanner[data-ink=period]:after{
+ content:"";position:absolute;inset:4% 5% 4% auto;width:43%;pointer-events:none;
+ background:var(--period-art) no-repeat center/contain;z-index:0
+}
+#ws[data-era=yes] .wbanner[data-ink=period]:before{
+ content:"";inset:0;position:absolute;z-index:1;background:linear-gradient(90deg,#fff 9%,#fffffff7 32%,transparent 60%)
+}
+.periodInk{display:block;object-fit:contain;width:min(240px,83%);height:clamp(76px,15vh,138px);margin:0 auto 16px;mix-blend-mode:multiply}
+@media(max-width:800px){
+ #ws[data-era=yes] .wbanner[data-ink=period]:after{right:2%;background-position:right center}
+ #ws[data-era=yes] .wbanner[data-ink=period]:before{background:linear-gradient(90deg,#fff 31%,#fffffff0 49%,transparent 71%)}
+ #ws[data-era=yes][data-length=long] .wbanner[data-ink=period]:before{background:linear-gradient(90deg,#fff 52%,#ffffffcb 70%,transparent 93%)}
+}

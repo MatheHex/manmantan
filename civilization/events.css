@@ -1,0 +1,238 @@
+.periodPlot{display:flex;flex-direction:column;min-width:0;min-height:0}
+.periodPlot #wgraph{flex:1}
+.evRead b{font:17px Georgia;color:#a45532}
+.evRead:hover{background:#f6ebd8;border-color:#ae744b}
+.evRead{display:flex;width:100%;background:#f6eee0;border:1px solid #e5d5bd;color:#75412b;text-align:left;padding:11px 14px;margin:14px 0;gap:10px}
+.evRead span{flex:1;white-space:normal;font:600 16px/1.45 var(--serif)}
+.evRead small{display:block;font:13px/1.6 var(--sans);color:#7a634d}
+.evDirectory{padding:16px 0 12px}
+#panel .evDirectory h3,#wmodal .evDirectory h3{font:600 15px/1.5 var(--sans);color:#965337;margin:0 0 12px}
+.evDirectory>div{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.evDirectory .evIndex{display:flex;align-items:flex-start;flex-direction:column;gap:3px;padding:12px 7px;border-top:1px solid #ddd9ca;text-align:left;white-space:normal}
+.evIndex span,.evIndex small{font:13px/1.5 var(--sans);color:#70675c}
+.evIndex strong{font:700 17px/1.5 var(--serif);color:var(--accent)}
+#results .evMatch,#wfound .evMatch{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:12px 6px;white-space:normal}
+.evMatch span{color:#915238;font-size:14px;white-space:nowrap}
+.evMatch strong{flex:1;font-size:15px;font-weight:500}
+#eventRoom{position:fixed;inset:0;padding:0;margin:auto;width:min(1280px,94vw);height:min(830px,90dvh);max-height:none;max-width:none;border:1px solid #c6bda6;border-radius:18px;overflow:hidden;color:#24332c;background:#fffcf5;box-shadow:0 24px 90px #1718104d;--rule:#e0dbcd;--keyw:clamp(86px,8vw,116px)}
+#eventRoom[open]{display:flex;flex-direction:column}
+#eventRoom::backdrop{background:#1c302d65;backdrop-filter:blur(3px)}
+.evHeader{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:24px 32px 20px;gap:10px 20px;border-bottom:1px solid var(--rule);background:radial-gradient(ellipse at 95% 100%,#e5eee07a,transparent 55%),#fffdf8}
+#eventOrigin{font:600 14px var(--sans);color:#924e32;letter-spacing:.065em}
+#eventTitle{font:700 clamp(26px,2.6vw,40px)/1.3 var(--serif);color:#193f36;margin-top:7px;letter-spacing:.045em;text-wrap:balance}
+#evIntro{font:16px/1.7 var(--sans);color:#52574e;grid-column:1/-1;max-width:62em}
+#evReturn{align-self:start;color:var(--accent);height:38px;font-size:15px;gap:10px;padding:0 9px;border:1px solid #d4d9ca}
+#evReturn i{width:19px;height:19px}
+.evContent{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(312px,28vw,385px);grid-template-rows:minmax(0,1fr) auto}
+.evBoard{display:flex;flex-direction:column;min-width:0;min-height:0;grid-row:1/-1;background:radial-gradient(#af9e7716 .8px,transparent 1.2px) 0 0/6px 6px,#faf7ee}
+.evTimelines{min-height:0;flex:1;display:grid;grid-template-columns:var(--keyw) minmax(0,1fr);padding:10px 10px 10px 0}
+#evKeys,#evTracks{display:grid;grid-template-rows:repeat(var(--lines),minmax(0,1fr));height:100%;min-height:0;position:relative}
+#evKeys{place-items:center}
+#evKeys button{font:600 16px/1.4 var(--serif);flex-direction:column;gap:5px;width:92%;color:var(--hue);padding:8px 3px;white-space:normal}
+#evKeys small{font:13px var(--sans);opacity:.85}
+#evKeys button[aria-pressed=true]{background:var(--hue);color:#fff}
+#evScroll{overflow:auto hidden;scrollbar-width:thin;scrollbar-color:#afa88c transparent;touch-action:none;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;cursor:grab;min-width:0}
+#evScroll:active{cursor:grabbing}
+.evLane{position:relative;min-height:0;transition:opacity .15s;container-type:size}
+.evLane.mutedLine{opacity:.27}
+.evBand{position:absolute;left:0;right:0;top:75%;height:clamp(8px,13%,24px);background:color-mix(in srgb,var(--hue),transparent 77%);transform:translateY(-50%);clip-path:polygon(0 12%,12% 0,40% 14%,60% 0,81% 12%,100% 0,100% 92%,79% 100%,50% 88%,35% 98%,15% 86%,0 99%)}
+.evBand:before{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:var(--hue);opacity:.42}
+#eventRoom .evMark{display:flex;position:absolute;bottom:calc(25% + clamp(12px,12%,30px));flex-direction:column;align-items:center;gap:4px;white-space:normal;width:var(--item);background:#fffef9;border:1px solid color-mix(in srgb,var(--hue),white 30%);border-radius:16px;padding:7px 8px;color:var(--hue);box-shadow:0 1px 3px #33321c0d;line-height:1.35}
+#eventRoom .evMark:before,#eventRoom .evMark:after{content:'';position:absolute;left:50%;pointer-events:none;background:var(--hue)}
+#eventRoom .evMark:before{width:1px;top:100%;height:clamp(12px,12cqh,30px)}
+#eventRoom .evMark:after{width:8px;height:8px;border-radius:50%;border:1.5px solid #fffdf3;top:calc(100% + clamp(12px,12cqh,30px));transform:translate(-50%,-50%)}
+#eventRoom .evMark[aria-current=true]{background:var(--hue);color:#fffefa;border-color:var(--hue);box-shadow:0 4px 12px #20362d21}
+#eventRoom .evMark[aria-current=true]:after{box-shadow:0 0 0 4px color-mix(in srgb,var(--hue),transparent 80%)}
+#eventRoom .evMark:hover{border-color:var(--hue);box-shadow:0 0 0 2px color-mix(in srgb,var(--hue),transparent 84%)}
+.evMark span{font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%;opacity:.88}
+.evMark b{font-size:14px;font-weight:550;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+@container (max-height:126px){
+ #eventRoom .evMark{padding:5px 7px;gap:2px;border-radius:12px}
+ .evMark b{font-size:13px}
+}
+@container (max-height:101px){
+ .evMark b{-webkit-line-clamp:1}
+ #eventRoom .evMark{padding:4px 6px}
+}
+@container (max-height:76px){
+ .evMark span{display:none}
+}
+@container (max-height:54px){
+ #eventRoom .evMark{padding:2px 5px;bottom:calc(25% + 7px)}
+ #eventRoom .evMark:before{height:7px}
+ #eventRoom .evMark:after{top:calc(100% + 7px);width:5px;height:5px}
+}
+.evToolbar,.evFoot{display:flex;align-items:center;gap:6px;padding:9px 14px;border-top:1px solid var(--rule);background:#fffdf8;min-height:59px;font-size:14px}
+.evToolbar button,.evFoot button{padding:0 10px;height:38px;color:var(--accent)}
+.evToolbar span{font-size:13px;color:#756a58;margin-right:auto}
+.evToolbar button[aria-pressed=true]{background:#e4ede5}
+.evFoot{justify-content:space-between;border-left:1px solid var(--rule)}
+.evFoot span{color:#6e675a}
+.evFoot .primary{color:#fff;padding:0 15px}
+#evArticle{overflow:auto;overscroll-behavior:contain;padding:25px 24px;border-left:1px solid var(--rule);background:#fffdf8}
+.evStamp{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--hue)}
+.evStamp span{background:var(--hue);color:#fff;padding:4px 8px;font-weight:500;border-radius:5px}
+#evArticle h3{font:700 24px/1.5 var(--serif);margin:15px 0 10px;color:#243f36}
+#evArticle p{font-size:17px;line-height:1.85}
+#evArticle .evNote{font-size:14px;color:#625c51;margin-top:10px}
+.evSources{display:grid;gap:6px;margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);color:#776c5b;font:14px/1.65 var(--sans)}
+.evSources a{color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
+.evOnward{margin-top:24px;padding:10px 0;justify-content:flex-start;text-align:left;color:#985131;white-space:normal;font-size:15px}
+@media(max-width:940px),(max-height:665px){
+ #eventRoom{width:98vw;height:96dvh;--keyw:84px}
+ .evHeader{padding:15px 20px;gap:7px 10px}
+ #evIntro{font-size:14px;line-height:1.52}
+ .evTimelines{padding:4px 4px 0 0}
+ #evKeys button{font-size:14px;padding:4px 2px}
+ #evArticle{padding:15px}
+ #evArticle h3{font-size:20px;margin:8px 0}
+ #evArticle p{font-size:16px;line-height:1.72}
+ .evToolbar,.evFoot{font-size:14px;min-height:44px;padding:5px 8px;gap:2px}
+ .evToolbar button{padding:0 7px;min-width:34px}
+ .evToolbar span{font-size:12px}
+}
+@media(max-width:780px) and (min-height:476px){
+ #eventRoom{width:100vw;height:100dvh;border-radius:0;border:0;--keyw:78px}
+ .evContent{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) clamp(154px,27dvh,265px) auto}
+ .evBoard{grid-row:1}
+ .evHeader{padding:12px 14px 10px;gap:6px}
+ #eventTitle{font-size:23px;letter-spacing:.02em;margin-top:3px}
+ #eventOrigin{font-size:12px}
+ #evReturn{padding:0 7px;font-size:13px;gap:4px;height:34px}
+ #evReturn span{max-width:30vw;overflow:hidden;text-overflow:ellipsis}
+ #evArticle{border-left:0;border-top:1px solid var(--rule);padding:11px 16px}
+ .evFoot{padding:5px 12px max(6px,env(safe-area-inset-bottom))}
+ .evStamp{font-size:13px}
+ #evArticle h3{font-size:19px;margin:5px 0}
+ .evSources{margin-top:10px;padding-top:8px}
+ .evOnward{display:none}
+ .evToolbar span{margin:auto}
+ #evKeys small{font-size:11px}
+}
+@media(max-width:720px){
+ .evDirectory>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 5px}
+ .evIndex strong{font-size:15px}
+}
+@media(max-height:600px){
+ #evIntro{display:none}
+ #evKeys small{display:none}
+ #eventRoom{--keyw:72px}
+ #evOrigin{font-size:12px}
+ #eventTitle{font-size:20px;margin:0}
+ .evHeader{padding:8px 12px}
+ .evContent{grid-template-columns:minmax(0,1fr) min(290px,37vw)}
+ .evToolbar span{display:none}
+ .evToolbar button:first-child{margin-right:auto}
+ .evToolbar,.evFoot{padding:2px 4px;min-height:36px}
+ .evFoot button,.evToolbar button{height:32px;font-size:13px;padding:0 5px}
+ #evArticle{padding:10px}
+ #evArticle p{font-size:15px}
+ #evReturn{height:30px;font-size:13px}
+ #evReturn span{max-width:31vw;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:550px) and (max-height:600px){
+ #eventRoom{width:100vw;height:100dvh;border:0;border-radius:0;--keyw:65px}
+ .evContent{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 26dvh auto}
+ .evBoard{grid-row:1}
+ #evArticle{border-left:none;border-top:1px solid var(--rule)}
+ .evFoot{padding:2px 10px}
+ #evKeys button{font-size:13px}
+ #eventOrigin{display:none}
+ #eventTitle{font-size:17px}
+}
+@media(max-width:340px){#evMethod{display:none}.evToolbar button:first-child{margin-right:auto}}
+.evMark b,#evKeys strong{text-wrap:balance}
+.evMark span{font-variant-numeric:tabular-nums}
+#evArticle .evCompactIntro{display:none}
+@media(max-height:600px){
+ #eventOrigin{font-size:12px}
+ #evArticle .evCompactIntro{display:block;margin-top:12px;color:#6d7368;font-size:13px}
+}
+@media(min-width:551px) and (max-height:600px){
+ #eventRoom .evContent{grid-template-columns:minmax(0,1fr) min(290px,37vw);grid-template-rows:minmax(0,1fr) auto}
+ #eventRoom .evBoard{grid-row:1/-1}
+ #eventRoom .evFoot,#eventRoom #evArticle{grid-column:2;border-left:1px solid var(--rule)}
+ #eventRoom #evArticle{grid-row:1;border-top:0}
+}
+@container (min-height:59px) and (max-height:76px){
+ #eventRoom .evMark{padding:2px 5px;bottom:calc(25% + 8px);gap:0}
+ #eventRoom .evMark:before{height:8px}
+ #eventRoom .evMark:after{top:calc(100% + 8px);width:6px;height:6px}
+ #eventRoom .evMark span{display:block;font-size:11px}
+}
+
+/* Each nested reading keeps a route back to its exact parent scene. */
+.evHeader{overflow:hidden}
+.evHeading{min-width:0}
+#eventOrigin{display:flex;align-items:center;white-space:nowrap;overflow-x:auto;scrollbar-width:none;gap:9px}
+#eventOrigin i{font:16px Georgia;color:#938365}
+#eventOrigin button{min-height:21px;color:#854626;font:inherit;letter-spacing:.04em}
+#eventOrigin button:hover{text-decoration:underline}
+#eventTitle{overflow-wrap:anywhere}
+#evReturn span{max-width:min(27vw,215px);overflow:hidden;text-overflow:ellipsis}
+#evReturn i{display:flex;align-items:center;justify-content:center;font:25px Georgia}
+.evEnter{border-radius:18px;color:#794127;background:#f8efe2;border:1px solid #dfcab0;padding:6px 11px;font-size:14px;flex-shrink:0}
+.evEnter:hover{background:#884728;border-color:#884728;color:white}
+.evEnter{margin:0 0 11px;white-space:normal;text-align:left}
+#eventRoom .evMark.hasChild{border-color:var(--hue);border-width:1.5px}
+.hasChild em{position:absolute;font:14px/17px Georgia;top:-6px;right:-4px;width:18px;height:18px;background:var(--hue);border:1px solid #fffdfa;border-radius:50%;color:white}
+#eventRoom[data-folded=yes] .evTimelines{display:flex;flex-direction:column;padding:0;min-height:0}
+#eventRoom[data-folded=yes] #evKeys{height:auto;display:flex;flex-wrap:nowrap;padding:9px 13px;gap:7px;overflow-x:auto;scrollbar-width:none;flex:none}
+#eventRoom[data-folded=yes] #evKeys button{font-size:14px;width:auto;min-width:max-content;border:1px solid color-mix(in srgb,var(--hue),white 60%);padding:5px 11px;border-radius:20px}
+#eventRoom[data-folded=yes] #evKeys small{display:none}
+#eventRoom[data-folded=yes] #evScroll{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
+#eventRoom[data-folded=yes] #evTracks{display:block}
+.evRiver,.evRiver svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#eventRoom[data-folded=yes] .evMark{bottom:auto;transform:translate(-50%,calc(-100% - 12px));padding:5px 6px;border-radius:13px}
+#eventRoom[data-folded=yes] .evMark:before{height:13px}
+#eventRoom[data-folded=yes] .evMark:after{top:calc(100% + 12px);width:10px;height:10px}
+#eventRoom[data-folded=yes] .evMark b{font-size:14px;line-height:1.23}
+#eventRoom[data-folded=yes] .evMark span{font-size:12px}
+#eventRoom[data-folded=yes] .mutedLine{opacity:.35}
+@media(max-width:950px),(max-height:680px){
+ #eventRoom[data-folded=yes] #evKeys button{font-size:13px;padding:5px 9px}
+ #eventRoom[data-folded=yes] #evKeys{padding:6px 9px}
+ #eventRoom[data-folded=yes] .evMark b{font-size:13px}
+ .evEnter{font-size:13px;padding:5px 10px}
+ #eventTitle{font-size:clamp(19px,4.7vw,24px)}
+}
+@media(max-width:780px) and (min-height:601px){
+ #eventOrigin{gap:6px}
+ #evArticle .evCompactIntro{display:block;font-size:13px;color:#706857;margin-top:12px}
+}
+@media(max-height:720px) and (max-width:780px){
+}
+@media(max-height:600px){
+ #eventOrigin{font-size:12px;gap:5px}
+ #eventRoom[data-folded=yes] #evKeys{padding-block:3px}
+ #eventTitle{margin-top:1px;font-size:18px}
+}
+@media(max-height:475px){#eventOrigin{display:none}#eventTitle{font-size:16px}}
+.evCity{position:absolute;right:14px;pointer-events:none;object-fit:contain;opacity:.82;mix-blend-mode:multiply}
+#eventRoom .evMark[aria-current=true]{transition:none}
+#eventRoom[data-folded=yes] .evMark{transform:translate(-50%,calc(-100% - 16px))}
+#eventRoom[data-folded=yes] .evMark:before{height:16px}
+#eventRoom[data-folded=yes] .evMark:after{top:calc(100% + 16px)}
+#eventRoom .evMark[aria-current=true]:hover{color:white}
+#evReturn i{flex:none}
+#evIntro{text-wrap:pretty}
+
+/* Expandable dates share the canvas transform and the ink of their own lane. */
+#wRanges{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#ws #wRanges button{position:absolute;left:0;top:0;pointer-events:auto;touch-action:none;cursor:pointer;display:flex;align-items:center;gap:.3em;justify-content:center;white-space:nowrap;padding:0 3px;line-height:1;min-height:0;border:0;border-radius:6px 3px 7px 3px;color:var(--dye);background:linear-gradient(100deg,color-mix(in srgb,var(--dye) 23%,#fffdf5),color-mix(in srgb,var(--dye) 13%,#fffdf5));border-bottom:1.5px solid var(--dye);box-shadow:inset 0 1px var(--dye);font-family:var(--sans)}
+#ws #wRanges b,.evFold b{font-weight:650;min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#ws #wRanges button:is(:hover,:focus-visible,.isHere){color:white;background:var(--dye)}
+#ws #wRanges button:focus-visible{outline:2px solid var(--dye);outline-offset:2px}
+#ws #wRanges button span{font-weight:700;line-height:1}
+#eventRoom .evFold{position:absolute;display:flex;align-items:center;justify-content:center;gap:3px;top:75%;transform:translateY(-42%);width:var(--item);background:color-mix(in srgb,var(--hue) 18%,#fffdf6);border:1px solid var(--hue);border-radius:4px;color:var(--hue);font-size:13px;height:clamp(18px,24cqh,28px);padding:0 3px;line-height:1;cursor:pointer}
+#eventRoom .evFold:is(:focus-visible,:hover,[aria-current=true]){color:white;background:var(--hue)}
+#eventRoom .evMark.hasChild:after{display:none}
+#eventRoom[data-folded=yes] .evFold{transform:translate(-50%,-50%);height:24px}
+#eventRoom[data-folded=yes] .evFold.mutedLine{opacity:.25}
+@container (max-height:75px){#eventRoom .evFold{font-size:12px;height:16px}}
+
+#ws #wRanges button[hidden],#ws #wRanges button span[hidden]{display:none}
+#ws #wRanges button:active{filter:brightness(.93)}
+@media(pointer:coarse){
+ #ws #wRanges button:after,.evFold:after{content:'';position:absolute;inset:0 0 -4px}
+}
